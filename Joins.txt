@@ -1,0 +1,166 @@
+Employee:
+
+-------+----------+---------------+------------+--------+
+| emp_id | emp_name | department_id | emp_salary | com_id |
++--------+----------+---------------+------------+--------+
+|      1 | Ravi     |             3 |   40000.00 |    101 |
+|      2 | Shahin   |             2 |   30000.00 |    104 |
+|      3 | Virat    |          NULL |   35000.00 |    102 |
+|      4 | Shiva    |             8 |   25000.00 |    101 |
+|      5 | Preethi  |             4 |   35000.00 |    103 |
+|      6 | Abhi     |             3 |   40000.00 |    103 |
++--------+----------+---------------+------------+--------+
+
+
+
+Departments:
++--------+-----------+--------------+-----------------+
+| dep_id | dep_name  | dep_location | No_of_employees |
++--------+-----------+--------------+-----------------+
+|      1 | HR        | Vizag        |              25 |
+|      2 | IT        | Hyderabad    |              30 |
+|      3 | Marketing | Bangloore    |              37 |
+|      4 | Finance   | Hyderabad    |              25 |
+|      5 | Sales     | Chennai      |              40 |
+|      8 | Testing   | Mumbai       |              33 |
++--------+-----------+--------------+-----------------
+
+
+Design and execute an INNER JOIN to retrieve the names of employees and their corresponding department names.
+ MySQL  localhost:33060+ ssl  my_data  SQL > select e.emp_name , d.dep_name from employee e  inner join departments d on e.department_id = d.dep_id;
++----------+-----------+
+| emp_name | dep_name  |
++----------+-----------+
+| Ravi     | Marketing |
+| Shahin   | IT        |
+| Shiva    | Testing   |
+| Preethi  | Finance   |
+| Abhi     | Marketing |
++----------+-----------+
+
+
+
+Use a LEFT JOIN to list all departments and the number of employees in each, including departments with no assigned employees.
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select e.emp_name,d.dep_name,d.No_of_employees from employee e
+                                          -> left join departments d
+                                          -> on e.department_id = d.dep_id;
++----------+-----------+-----------------+
+| emp_name | dep_name  | No_of_employees |
++----------+-----------+-----------------+
+| Ravi     | Marketing |              37 |
+| Shahin   | IT        |              30 |
+| Virat    | NULL      |            NULL |
+| Shiva    | Testing   |              33 |
+| Preethi  | Finance   |              25 |
+| Abhi     | Marketing |              37 |
++----------+-----------+-----------------+
+
+
+
+
+Apply a RIGHT JOIN to get a list of all employees and their department names, including 
+   employees not assigned to any department.
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employee e
+                                          -> right join departments d
+                                          -> on e.department_id =d.dep_id;
++--------+----------+---------------+------------+--------+--------+-----------+--------------+-----------------+
+| emp_id | emp_name | department_id | emp_salary | com_id | dep_id | dep_name  | dep_location | No_of_employees |
++--------+----------+---------------+------------+--------+--------+-----------+--------------+-----------------+
+|   NULL | NULL     |          NULL |       NULL |   NULL |      1 | HR        | Vizag        |              25 |
+|      2 | Shahin   |             2 |   30000.00 |    104 |      2 | IT        | Hyderabad    |              30 |
+|      1 | Ravi     |             3 |   40000.00 |    101 |      3 | Marketing | Bangloore    |              37 |
+|      6 | Abhi     |             3 |   40000.00 |    103 |      3 | Marketing | Bangloore    |              37 |
+|      5 | Preethi  |             4 |   35000.00 |    103 |      4 | Finance   | Hyderabad    |              25 |
+|   NULL | NULL     |          NULL |       NULL |   NULL |      5 | Sales     | Chennai      |              40 |
+|      4 | Shiva    |             8 |   25000.00 |    101 |      8 | Testing   | Mumbai       |              33 |
++--------+----------+---------------+------------+--------+--------+-----------+--------------+-----------------+
+
+
+
+Implement a FULL OUTER JOIN to combine the employee and department tables, displaying all possible combinations of employee and department data.
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employee e
+                                          -> left join departments d
+                                          -> on e.department_id=d.dep_id
+                                          -> union
+                                          -> select * from employee e
+                                          -> right join departments d
+                                          -> on e.department_id = d.dep_id;
++--------+----------+---------------+------------+--------+--------+-----------+--------------+-----------------+
+| emp_id | emp_name | department_id | emp_salary | com_id | dep_id | dep_name  | dep_location | No_of_employees |
++--------+----------+---------------+------------+--------+--------+-----------+--------------+-----------------+
+|      1 | Ravi     |             3 |   40000.00 |    101 |      3 | Marketing | Bangloore    |              37 |
+|      2 | Shahin   |             2 |   30000.00 |    104 |      2 | IT        | Hyderabad    |              30 |
+|      3 | Virat    |          NULL |   35000.00 |    102 |   NULL | NULL      | NULL         |            NULL |
+|      4 | Shiva    |             8 |   25000.00 |    101 |      8 | Testing   | Mumbai       |              33 |
+|      5 | Preethi  |             4 |   35000.00 |    103 |      4 | Finance   | Hyderabad    |              25 |
+|      6 | Abhi     |             3 |   40000.00 |    103 |      3 | Marketing | Bangloore    |              37 |
+|   NULL | NULL     |          NULL |       NULL |   NULL |      1 | HR        | Vizag        |              25 |
+|   NULL | NULL     |          NULL |       NULL |   NULL |      5 | Sales     | Chennai      |              40 |
++--------+----------+---------------+------------+--------+--------+-----------+--------------+-----------------+
+
+
+
+Create a query that uses a CROSS JOIN to generate a Cartesian product of the employee and department tables, demonstrating how this can be used for data analysis or simulation purposes.
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select *  from employee,departments;
++--------+----------+---------------+------------+--------+--------+-----------+--------------+-----------------+
+| emp_id | emp_name | department_id | emp_salary | com_id | dep_id | dep_name  | dep_location | No_of_employees |
++--------+----------+---------------+------------+--------+--------+-----------+--------------+-----------------+
+|      6 | Abhi     |             3 |   40000.00 |    103 |      1 | HR        | Vizag        |              25 |
+|      5 | Preethi  |             4 |   35000.00 |    103 |      1 | HR        | Vizag        |              25 |
+|      4 | Shiva    |             8 |   25000.00 |    101 |      1 | HR        | Vizag        |              25 |
+|      3 | Virat    |          NULL |   35000.00 |    102 |      1 | HR        | Vizag        |              25 |
+|      2 | Shahin   |             2 |   30000.00 |    104 |      1 | HR        | Vizag        |              25 |
+|      1 | Ravi     |             3 |   40000.00 |    101 |      1 | HR        | Vizag        |              25 |
+|      6 | Abhi     |             3 |   40000.00 |    103 |      2 | IT        | Hyderabad    |              30 |
+|      5 | Preethi  |             4 |   35000.00 |    103 |      2 | IT        | Hyderabad    |              30 |
+|      4 | Shiva    |             8 |   25000.00 |    101 |      2 | IT        | Hyderabad    |              30 |
+|      3 | Virat    |          NULL |   35000.00 |    102 |      2 | IT        | Hyderabad    |              30 |
+|      2 | Shahin   |             2 |   30000.00 |    104 |      2 | IT        | Hyderabad    |              30 |
+|      1 | Ravi     |             3 |   40000.00 |    101 |      2 | IT        | Hyderabad    |              30 |
+|      6 | Abhi     |             3 |   40000.00 |    103 |      3 | Marketing | Bangloore    |              37 |
+|      5 | Preethi  |             4 |   35000.00 |    103 |      3 | Marketing | Bangloore    |              37 |
+|      4 | Shiva    |             8 |   25000.00 |    101 |      3 | Marketing | Bangloore    |              37 |
+|      3 | Virat    |          NULL |   35000.00 |    102 |      3 | Marketing | Bangloore    |              37 |
+|      2 | Shahin   |             2 |   30000.00 |    104 |      3 | Marketing | Bangloore    |              37 |
+|      1 | Ravi     |             3 |   40000.00 |    101 |      3 | Marketing | Bangloore    |              37 |
+|      6 | Abhi     |             3 |   40000.00 |    103 |      4 | Finance   | Hyderabad    |              25 |
+|      5 | Preethi  |             4 |   35000.00 |    103 |      4 | Finance   | Hyderabad    |              25 |
+|      4 | Shiva    |             8 |   25000.00 |    101 |      4 | Finance   | Hyderabad    |              25 |
+|      3 | Virat    |          NULL |   35000.00 |    102 |      4 | Finance   | Hyderabad    |              25 |
+|      2 | Shahin   |             2 |   30000.00 |    104 |      4 | Finance   | Hyderabad    |              25 |
+|      1 | Ravi     |             3 |   40000.00 |    101 |      4 | Finance   | Hyderabad    |              25 |
+|      6 | Abhi     |             3 |   40000.00 |    103 |      5 | Sales     | Chennai      |              40 |
+|      5 | Preethi  |             4 |   35000.00 |    103 |      5 | Sales     | Chennai      |              40 |
+|      4 | Shiva    |             8 |   25000.00 |    101 |      5 | Sales     | Chennai      |              40 |
+|      3 | Virat    |          NULL |   35000.00 |    102 |      5 | Sales     | Chennai      |              40 |
+|      2 | Shahin   |             2 |   30000.00 |    104 |      5 | Sales     | Chennai      |              40 |
+|      1 | Ravi     |             3 |   40000.00 |    101 |      5 | Sales     | Chennai      |              40 |
+|      6 | Abhi     |             3 |   40000.00 |    103 |      8 | Testing   | Mumbai       |              33 |
+|      5 | Preethi  |             4 |   35000.00 |    103 |      8 | Testing   | Mumbai       |              33 |
+|      4 | Shiva    |             8 |   25000.00 |    101 |      8 | Testing   | Mumbai       |              33 |
+|      3 | Virat    |          NULL |   35000.00 |    102 |      8 | Testing   | Mumbai       |              33 |
+|      2 | Shahin   |             2 |   30000.00 |    104 |      8 | Testing   | Mumbai       |              33 |
+|      1 | Ravi     |             3 |   40000.00 |    101 |      8 | Testing   | Mumbai       |              33 |
++--------+----------+---------------+------------+--------+--------+-----------+--------------+-----------------+
+
+
+Write a self-join query to find the names of employees who have the same job title, demonstrating the use of joins with a single table.
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select e.emp_name , e1.emp_name,e.Job_title from employees e join employees e1 on e.Job_title = e1.Job_title and e.emp_id < e1.emp_id;
++----------+----------+-----------------+
+| emp_name | emp_name | Job_title       |
++----------+----------+-----------------+
+| Ravi     | Tharun   | Developer       |
+| Anu      | Praveen  | Sales Associate |
++----------+----------+-----------------+
+
+
+
+
+
+
